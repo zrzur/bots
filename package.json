@@ -1,0 +1,28 @@
+{
+  "name": "zrzur-bots",
+  "version": "2.1.0",
+  "private": true,
+  "description": "18 ready-made open-source bots for Zrzur, and a core to build your own on",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "list": "node run.mjs list",
+    "new": "node run.mjs new",
+    "deploy": "node run.mjs deploy",
+    "look": "node run.mjs look",
+    "start": "node run.mjs start",
+    "emojis": "node run.mjs emojis",
+    "docs": "node tools/docs.mjs",
+    "test": "node --test --test-force-exit test/*.test.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@zrzur/sdk": "^2.5.0",
+    "adhan": "^4.4.6",
+    "city-timezones": "^1.3.4",
+    "sharp": "^0.35.6"
+  }
+}

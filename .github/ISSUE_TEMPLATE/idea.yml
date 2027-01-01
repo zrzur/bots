@@ -1,0 +1,8 @@
+name: An idea
+description: A new bot, or something a bot should be able to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: Your idea, description: "What should people be able to do, and why is it useful?" }
+    validations: { required: true }

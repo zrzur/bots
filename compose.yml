@@ -1,0 +1,9 @@
+services:
+  bots:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./bots:/bots/bots:ro
+      - data:/bots/data
+volumes:
+  data:

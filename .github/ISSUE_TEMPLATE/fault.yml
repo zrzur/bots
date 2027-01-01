@@ -1,0 +1,15 @@
+name: Something does not work
+description: A bot does something wrong or does not start
+labels: [bug]
+body:
+  - type: input
+    id: bot
+    attributes: { label: Which bot, placeholder: "polls" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What you did, what you expected and what you saw instead. Never paste a token." }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version and Node.js, placeholder: "2.1.0, Node.js 24.1" }

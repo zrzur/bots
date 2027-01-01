@@ -1,0 +1,26 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        node: ["22", "24"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      # With the description of the real API every request is checked, and the ticket tests run too
+      - run: curl -fsSL -o "$RUNNER_TEMP/openapi.json" https://raw.githubusercontent.com/zrzur/sdk-js/v27.1.0/api/openapi.json
+      - run: npm test
+        env:
+          ZRZUR_OPENAPI: ${{ runner.temp }}/openapi.json

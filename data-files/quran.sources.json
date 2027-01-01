@@ -1,0 +1,32 @@
+{
+  "en": {
+    "key": "english_saheeh",
+    "by": "Saheeh International",
+    "version": "1.1.2"
+  },
+  "de": {
+    "key": "german_bubenheim",
+    "by": "Frank Bubenheim",
+    "version": "1.1.6"
+  },
+  "fr": {
+    "key": "french_rashid",
+    "by": "Rachid Maach",
+    "version": "1.0.6"
+  },
+  "es": {
+    "key": "spanish_garcia",
+    "by": "Isa Garcia",
+    "version": "1.0.3"
+  },
+  "ru": {
+    "key": "russian_rwwad",
+    "by": "Rowwad Translation Center",
+    "version": "1.0.1"
+  },
+  "zh-Hans": {
+    "key": "chinese_makin",
+    "by": "Muhammad Makeen",
+    "version": "1.0.2"
+  }
+}
