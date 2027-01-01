@@ -16,6 +16,7 @@
     "start": "node run.mjs start",
     "emojis": "node run.mjs emojis",
     "docs": "node tools/docs.mjs",
+    "site": "node site/build.mjs",
     "test": "node --test --test-force-exit test/*.test.mjs"
   },
   "dependencies": {

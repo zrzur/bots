@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The website of the collection, [bots.zrzur.com](https://bots.zrzur.com), is made from the bots with `npm run site`.
+
 ## 2.1.0
 
 The first version on GitHub. Every bot was tried command by command on a real Zrzur server, and everything is described in English.
