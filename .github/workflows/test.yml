@@ -21,6 +21,7 @@ jobs:
       - run: npm ci
       # With the description of the real API every request is checked, and the ticket tests run too
       - run: curl -fsSL -o "$RUNNER_TEMP/openapi.json" https://raw.githubusercontent.com/zrzur/sdk-js/v27.1.0/api/openapi.json
+      - run: npm run site
       - run: npm test
         env:
           ZRZUR_OPENAPI: ${{ runner.temp }}/openapi.json

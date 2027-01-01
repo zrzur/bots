@@ -1,11 +1,11 @@
-![Bots for Zrzur](docs/images/banner.png)
+[![Bots for Zrzur](docs/images/banner.png)](https://bots.zrzur.com)
 
 # Bots for Zrzur
 
 **18 ready-made bots for [Zrzur](https://zrzur.com), and a core to build your own on.** Take one and run it, change it, or start a new
 bot from it. You don't begin at zero: commands, buttons, settings, translations, pictures, storage and privacy are already there.
 
-Open source under the [MIT licence](LICENSE). No paid plan and no feature behind a wall.
+Open source under the [MIT licence](LICENSE). No paid plan and no feature behind a wall. See every bot, with its commands, at **[bots.zrzur.com](https://bots.zrzur.com)**.
 
 [The bots](#the-bots) · [Run them](#run-them) · [Build your own](docs/BUILD.md) · [Keep them running](docs/HOSTING.md) · [Take part](CONTRIBUTING.md)
 
