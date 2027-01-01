@@ -100,6 +100,8 @@ Where a server has no room for more emojis, the ordinary ones stay and everythin
 
 ## Build your own
 
+With an AI: [three prompts to copy](prompts/README.md), for a bot, a game, or both.
+
 ```sh
 npm run new hello "Hello Bot"
 ```

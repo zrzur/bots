@@ -49,7 +49,7 @@ function markdown(text, up) {
 
 const pages = [], ABSOLUTE = "/";
 function page(path, { title, about, here = "", body, picture = "pictures/social.png" }) {
-  const lost = path === "404", up = lost ? ABSOLUTE : "../".repeat(path.split("/").length - 1), nav = [["#bots", "Bots"], ["build/", "Build your own"], ["hosting/", "Hosting"]];
+  const lost = path === "404", up = lost ? ABSOLUTE : "../".repeat(path.split("/").length - 1), nav = [["#bots", "Bots"], ["build/", "Build"], ["prompts/", "Prompts"], ["hosting/", "Hosting"]];
   if (!lost) pages.push(path);
   write(lost ? "404.html" : `${path}index.html`, `<!doctype html>
 <html lang="en">
@@ -149,6 +149,13 @@ for (const [path, file, about] of [["build/", "docs/BUILD.md", "Make a bot for Z
   const text = read(file), title = /^# (.+)/.exec(text)[1];
   page(path, { title: `${title}: Bots for Zrzur`, about, here: path, body: (up) => { const html = markdown(text, up); return `<div class="wrap doc"><article>${html}</article><nav aria-label="On this page"><div>${[...html.matchAll(/<h2 id="([^"]+)">(.+?)<\/h2>/g)].map(([, id, words]) => `<a href="#${id}">${words}</a>`).join("")}</div></nav></div>`; } });
 }
+const PROMPTS = [["game", "A game", "People open it together in a voice room or a chat. The AI writes the page and the server with the rules."], ["bot", "A bot", "Commands, buttons, forms and settings in seven languages."], ["game-and-bot", "A game and its bot", "One project with both: the bot opens the game with a button and keeps the scores."]];
+for (const [id] of PROMPTS) write(`prompts/${id}.txt`, read(`prompts/${id}.txt`));
+page("prompts/", { title: "Prompts for AI: build a bot or a game for Zrzur", about: "Three prompts to copy into the AI you use. It builds a bot, a game, or both for Zrzur, by our rules.", here: "prompts/", body: () => `<div class="wrap doc"><article><h1>Build it with AI</h1>
+<p>Copy a prompt into the AI you use and write your idea in its last lines, in any language. The prompt tells the AI how Zrzur works, what it may use, and the rules of Zrzur.</p>
+<p>Read what it made and try it before others use it: you answer for it. <strong>Never paste your bot's token into an AI chat.</strong></p>
+${PROMPTS.map(([id, name, what]) => `<h2 id="${id}">${name}</h2><p>${what}</p><div class="code prompt"><pre tabindex="0" aria-label="The prompt: ${name}">${h(read(`prompts/${id}.txt`).trimEnd())}</pre><button class="copy" type="button">Copy</button></div><p><a href="${id}.txt" download="zrzur-${id}.txt">Download as a text file</a></p>`).join("\n")}
+<h2 id="games-today">Where games run today</h2><p>You can build a game and play it in the test room on your computer now: <code>npm run dev</code>. Games are not open on zrzur.com yet. Bots are.</p></article><nav aria-label="On this page"><div>${PROMPTS.map(([id, name]) => `<a href="#${id}">${name}</a>`).join("")}<a href="#games-today">Where games run today</a></div></nav></div>` });
 page("404", { title: "Not found: Bots for Zrzur", about: "This page does not exist.", body: (up) => `<section><div class="wrap"><h1>Nothing here</h1><p class="lead gap">This page does not exist, or it has moved.</p><a class="btn pink" href="${up}#bots">See the bots</a></div></section>` });
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${SITE}/${p}</loc></url>`).join("")}</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
